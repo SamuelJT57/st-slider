@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ST Slider Technologies & Digital Media builds professional websites for local businesses. Affordable, modern, and mobile-friendly designs.">
+    <title>ST Slider Technologies & Digital Media | Websites for Local Businesses</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="index.html"><img src="logo.svg" alt="ST Slider Technologies & Digital Media logo" class="logo"></a>
+
+            <button class="hamburger" id="hamburger">☰</button>
+
+            <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="merchandise.html">Merchandise</a></li>
+    <li><a href="faq.html" class="active">FAQ</a></li>
+    <li><a href="contact.html">Contact</a></li>
+</ul>
+        </div>
+
+    </header>
+
+    <header class="page-header">
+        <h1>Frequently Asked Questions</h1>
+        <p>Questions about our web development services can be found here.</p>
+    </header>
+
+    <main class="faq-container">
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How much does a website cost?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>
+                    Pricing depends on the size and features of your website. We offer affordable packages and features for small businesses and provide free quotes before any work begins. Princing starts at $500 for a basic website compared to most companies offering $1000-$1500, and about $10 per year in domain name upkeep.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How long does it take to build a website?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>
+                    Most websites are completed within 1-3 weeks, depending on the complexity of the project and how quickly content is provided. We will contact you during the process to ensure your website is built to your specifications.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Do I need to have my own domain name?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>
+                    Nope! We can help you purchase, set up, and manage a domain name if you don't already have one. Alternitavely, we build our websites through GitHub pages for prototyping, so the domain name will be through GitHub by default.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Can you redesign my existing website?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>
+                    Absolutely. We can refresh your current website with a modern design, improved performance, and mobile-friendly features.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Will my website work on phones and tablets?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>
+                    Yes, every website we build is fully responsive and optimized for desktops, tablets, and smartphones.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Do you offer website maintenance?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>
+                    Yes. We offer maintenance plans that include updates and ongoing support.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Can I update my website myself?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>
+                    Definitely. We can build your site so that you can easily make changes, or we can handle updates for you if preferred.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const questions = document.querySelectorAll('.faq-question');
+
+        questions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('span');
+
+                answer.classList.toggle('active');
+                icon.textContent = answer.classList.contains('active') ? '−' : '+';
+            });
+        });
+    </script>
+
+    <script src="script.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJ5CLJQ9GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TJ5CLJQ9GB');
+</script>
+</body>
+</html>

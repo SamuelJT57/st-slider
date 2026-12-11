@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racing Paint Schemes - Sam Turner</title>
+<meta name="description" content="Free paint schemes. Download and install them in your game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8eaeb; --surface:#f6f7f7; --ink:#1b2430; --muted:#5a6572;
+  --line:#c9ced2; --accent:#1f3a5f; --accent-ink:#fff; --focus:#d99a00;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#161b22; --surface:#1f262f; --ink:#e8ecf0; --muted:#97a3b0;
+    --line:#333d49; --accent:#8fb4e8; --accent-ink:#0f1722;
+  }
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+nav{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav .brand{margin-right:auto;color:var(--ink);font:700 1.3rem/1 var(--display)}
+header{padding:48px 0 28px}
+h1{font:700 clamp(3rem,10vw,6.5rem)/.9 var(--display);letter-spacing:-.01em;margin:0 0 16px}
+header p{max-width:52ch;margin:0;color:var(--muted)}
+.chips{display:flex;height:14px;margin-top:28px;max-width:420px;border-radius:2px;overflow:hidden}
+.chips span{flex:1}
+
+.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0 20px}
+.tools input,.tools select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.tools input{width:min(100%,320px)}
+.tools select{cursor:pointer}
+.tool-group{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.count{color:var(--muted);font-size:.95rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:64px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.preview{aspect-ratio:1/1;background:var(--line);display:block;width:100%;object-fit:cover}
+.swatches{display:flex;height:12px}
+.swatches span{flex:1}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{font:700 1.6rem/1.1 var(--display);margin:0}
+.body p{margin:0;color:var(--muted);font-size:.97rem}
+.meta{font-size:.88rem;color:var(--muted)}
+.btn{margin-top:auto;align-self:flex-start;display:inline-block;text-decoration:none;font-weight:500;
+  background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:3px}
+.btn:hover{filter:brightness(1.12)}
+.empty{grid-column:1/-1;color:var(--muted);padding:32px 0}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.93rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="paintSchemes.html">Paint Schemes</a></li>
+    <li><a href="merchandise.html">Merchandise</a></li>
+  </nav>
+</div>
+<header class="wrap">
+  <h1>Virtual Motorsports Paint Schemes</h1>
+  <p>For NR2003, download a scheme, unzip it, and put the .tga file into the exports_imports folder.</p>
+  <div class="chips" aria-hidden="true" id="headerChips"></div>
+</header>
+
+<main class="wrap">
+  <div class="tools">
+    <div class="tool-group">
+      <input type="search" id="q" placeholder="Search schemes" aria-label="Search schemes">
+      <select id="sort" aria-label="Sort schemes">
+        <option value="number">Sort by number</option>
+        <option value="sponsor">Sort by sponsor</option>
+        <option value="manufacturer">Sort by manufacturer</option>
+      </select>
+    </div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="wrap">
+  Made by Sam Turner. Please credit me if you share these or use them in a league. <a href="index.html">Back to home</a>
+</footer>
+
+<script src="schemes.js"></script>
+<script>
+const grid = document.getElementById("grid");
+const count = document.getElementById("count");
+const q = document.getElementById("q");
+const sort = document.getElementById("sort");
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function card(s){
+  const chips = (s.colors || []).map(c => `<span style="background:${esc(c)}"></span>`).join("");
+  const img = s.image
+    ? `<img class="preview" src="${esc(s.image)}" alt="Preview of ${esc(s.name)}" loading="lazy" onerror="this.style.visibility='hidden'">`
+    : `<div class="preview"></div>`;
+  return `<article class="card">
+    ${img}
+    ${chips ? `<div class="swatches" aria-hidden="true">${chips}</div>` : ""}
+    <div class="body">
+      <h2>${esc(s.name)}</h2>
+      ${s.description ? `<p>${esc(s.description)}</p>` : ""}
+      ${s.size ? `<span class="meta">${esc(s.size)}</span>` : ""}
+      <a class="btn" href="${esc(s.file)}" download>Download ${esc(s.name)}</a>
+    </div>
+  </article>`;
+}
+
+function schemeNumber(s){
+  const match = String(s.name).match(/^#?(\d+)/);
+  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+}
+
+function sponsorName(s){
+  if (s.sponsor) return s.sponsor;
+  return String(s.name)
+    .replace(/^#?\d+\s*/, "")
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .replace(/\s*[-/]\s*(Ford|Toyota|Chevy|Chevrolet|Dodge|Mazda|Yamaha|Mercedes|McLaren|Lamborghini|Bugatti|KTM|Honda)\s*$/i, "")
+    .trim();
+}
+
+function manufacturerName(s){
+  return s.manufacturer || "Other";
+}
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  const list = SCHEMES
+    .filter(s => [s.name, s.description, s.sponsor, s.manufacturer]
+      .concat(s.tags || [])
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase()
+      .includes(term))
+    .slice()
+    .sort((a, b) => {
+      if (sort.value === "sponsor") {
+        return sponsorName(a).localeCompare(sponsorName(b), undefined, {numeric:true}) ||
+          schemeNumber(a) - schemeNumber(b);
+      }
+      if (sort.value === "manufacturer") {
+        return manufacturerName(a).localeCompare(manufacturerName(b)) ||
+          schemeNumber(a) - schemeNumber(b) ||
+          sponsorName(a).localeCompare(sponsorName(b), undefined, {numeric:true});
+      }
+      return schemeNumber(a) - schemeNumber(b) ||
+        sponsorName(a).localeCompare(sponsorName(b), undefined, {numeric:true});
+    });
+  grid.innerHTML = list.length
+    ? list.map(card).join("")
+    : `<p class="empty">No schemes match "${esc(q.value)}". Try a different word.</p>`;
+  count.textContent = list.length + (list.length === 1 ? " scheme" : " schemes");
+}
+
+/* header paint-chip strip uses colors from your schemes */
+document.getElementById("headerChips").innerHTML =
+  SCHEMES.flatMap(s => s.colors || []).slice(0, 12)
+    .map(c => `<span style="background:${esc(c)}"></span>`).join("");
+
+q.addEventListener("input", render);
+sort.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
