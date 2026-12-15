@@ -71,6 +71,16 @@ const SCHEMES = [
   "manufacturer": "Tesla"
  },
  {
+   "name": "#1 BYU",
+   "description": "",
+   "file": "paint-schemes-site/downloads/1_BYU.zip",
+   "image": "paint-schemes-site/images/1_BYU.jpg",
+   "colors": [],
+   "size": "528.3 KB",
+   "sponsor": "BYU",
+   "manufacturer": "Chevrolet"
+  },
+  {
   "name": "#1/7 Blueprint",
   "description": "",
   "file": "paint-schemes-site/downloads/1-7_blueprint.zip",
@@ -141,6 +151,16 @@ const SCHEMES = [
   "manufacturer": "Dodge"
  },
  {
+   "name": "#3 Kawasaki",
+   "description": "",
+   "file": "paint-schemes-site/downloads/3_Kawasaki.zip",
+   "image": "paint-schemes-site/images/3_Kawasaki.jpg",
+   "colors": [],
+   "size": "691.4 KB",
+   "sponsor": "Kawasaki",
+   "manufacturer": "Kawasaki"
+  },
+  {
   "name": "#3 Kawasaki/Bass Pro Shops",
   "description": "",
   "file": "paint-schemes-site/downloads/3_kawasakiBassProShops.zip",
@@ -361,6 +381,16 @@ const SCHEMES = [
   "manufacturer": "Chevrolet"
  },
  {
+   "name": "#8 Astronomy Motorsports",
+   "description": "",
+   "file": "paint-schemes-site/downloads/8_astronomyMotorsports.zip",
+   "image": "paint-schemes-site/images/8_astronomyMotorsports.jpg",
+   "colors": [],
+   "size": "466.3 KB",
+   "sponsor": "Astronomy Motorsports",
+   "manufacturer": "Lucid"
+  },
+  {
   "name": "#8 Fenn Construction",
   "description": "",
   "file": "paint-schemes-site/downloads/8_fennConstruction.zip",
@@ -861,6 +891,16 @@ const SCHEMES = [
   "manufacturer": "Toyota"
  },
  {
+   "name": "#19 BYU",
+   "description": "",
+   "file": "paint-schemes-site/downloads/19_BYU.zip",
+   "image": "paint-schemes-site/images/19_BYU.jpg",
+   "colors": [],
+   "size": "767.9 KB",
+   "sponsor": "BYU",
+   "manufacturer": "Dodge"
+  },
+  {
   "name": "#19 NASA",
   "description": "",
   "file": "paint-schemes-site/downloads/19_NASA.zip",
@@ -1241,6 +1281,16 @@ const SCHEMES = [
   "manufacturer": "Chevrolet"
  },
  {
+   "name": "#42 BYU",
+   "description": "",
+   "file": "paint-schemes-site/downloads/42_BYU.zip",
+   "image": "paint-schemes-site/images/42_BYU.jpg",
+   "colors": [],
+   "size": "548.0 KB",
+   "sponsor": "BYU",
+   "manufacturer": "Genesis"
+  },
+  {
   "name": "#42 SAMcart",
   "description": "",
   "file": "paint-schemes-site/downloads/42_samcart.zip",
@@ -1401,6 +1451,16 @@ const SCHEMES = [
   "manufacturer": "Ford"
  },
  {
+   "name": "#55 BYU",
+   "description": "",
+   "file": "paint-schemes-site/downloads/55_BYU.zip",
+   "image": "paint-schemes-site/images/55_BYU.jpg",
+   "colors": [],
+   "size": "615.4 KB",
+   "sponsor": "BYU",
+   "manufacturer": "Toyota"
+  },
+  {
   "name": "#55 ESPN",
   "description": "Designed to resemble the Mystery Machine",
   "file": "paint-schemes-site/downloads/55_espnMysteryMachine.zip",
@@ -1751,6 +1811,16 @@ const SCHEMES = [
   "manufacturer": "Cadillac"
  },
  {
+  "name": "#81 BYU",
+  "description": "",
+  "file": "paint-schemes-site/downloads/81_BYU.zip",
+  "image": "paint-schemes-site/images/81_BYU.jpg",
+  "colors": [],
+  "size": "556.0 KB",
+  "sponsor": "BYU",
+  "manufacturer": "Ford"
+ },
+ {
   "name": "#81 BYU-Idaho",
   "description": "",
   "file": "paint-schemes-site/downloads/81_BYU-I.zip",
@@ -1828,6 +1898,16 @@ const SCHEMES = [
   "colors": [],
   "size": "195.8 KB",
   "sponsor": "Red Bull",
+  "manufacturer": "Toyota"
+ },
+ {
+  "name": "#85 BYU",
+  "description": "",
+  "file": "paint-schemes-site/downloads/85_BYU.zip",
+  "image": "paint-schemes-site/images/85_BYU.jpg",
+  "colors": [],
+  "size": "658.6 KB",
+  "sponsor": "BYU",
   "manufacturer": "Toyota"
  },
  {
@@ -1999,6 +2079,16 @@ const SCHEMES = [
   "size": "181.1 KB",
   "sponsor": "Rust-Ez",
   "manufacturer": "Dodge"
+ },
+ {
+  "name": "#95 BYU/Nike Racing",
+  "description": "",
+  "file": "paint-schemes-site/downloads/95_BYU.zip",
+  "image": "paint-schemes-site/images/95_BYU.jpg",
+  "colors": [],
+  "size": "565.7 KB",
+  "sponsor": "BYU, Nike",
+  "manufacturer": "Chevrolet"
  },
  {
   "name": "#95 Nike Racing/Rowley's",
